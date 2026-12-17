@@ -73,9 +73,9 @@
 <script setup lang="ts">
 import {
   getCurrentInstance,
+  markRaw,
   nextTick,
   onMounted,
-  markRaw,
   onUnmounted,
   reactive,
   ref,
@@ -83,12 +83,12 @@ import {
 } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { appStore } from '@/core/stores/appStore';
+import { taskStore } from '@/core/stores/taskStore';
 import type { Task } from '@/core/tasks';
 
 import { GravitySimulationTask } from './core';
-import { Vector2D } from './core/geometry/Vector2D';
 import type { IGravityBenchmarkReport } from './core/geometry/QuadTree';
+import { Vector2D } from './core/geometry/Vector2D';
 
 const { t } = useI18n();
 const scene = ref<HTMLDivElement | null>(null);
@@ -222,8 +222,8 @@ onMounted(async () => {
     },
   } as Task;
 
-  appStore.processManager.addTask(state.task);
-  appStore.processManager.addTask(state.mouseTask);
+  taskStore.addTask(state.task);
+  taskStore.addTask(state.mouseTask);
 
   canvas.value?.addEventListener('mousedown', handleMouseDown);
   window.addEventListener('mouseup', handleMouseUp);
@@ -239,8 +239,8 @@ onUnmounted(() => {
   canvas.value?.removeEventListener('mousedown', handleMouseDown);
   window.removeEventListener('mouseup', handleMouseUp);
 
-  appStore.processManager.removeTask(state.task!);
-  appStore.processManager.removeTask(state.mouseTask!);
+  taskStore.removeTask(state.task!);
+  taskStore.removeTask(state.mouseTask!);
   state.task!.dispose();
 });
 </script>

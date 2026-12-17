@@ -3,10 +3,13 @@ import axios from 'axios';
 import { EventQueue } from '@/core/analytics/EventQueue';
 import type {
   AnalyticsBaseEvent,
+  FormSubmitEvent,
   I18nCTAEvent,
+  NavigationEvent,
   ProjectCTAEvent,
   SectionEvent,
   SocialCTAEvent,
+  TabNavCTAEvent,
 } from '@/core/analytics/types';
 import { getLocalStorage, setLocalStorage } from '@/core/LocalStorage';
 
@@ -99,6 +102,21 @@ const useAnalyticsStore = () => {
       if (isDisabled) return;
 
       events.emit<ProjectCTAEvent>('cta', payload);
+    },
+    onNavigationEvent(payload: NavigationEvent['data']) {
+      if (isDisabled) return;
+
+      events.emit<NavigationEvent>('navigation', payload);
+    },
+    onChangecollaborationTab(payload: TabNavCTAEvent['data']) {
+      if (isDisabled) return;
+
+      events.emit<TabNavCTAEvent>('cta', payload);
+    },
+    onFormSubmitEvent(payload: FormSubmitEvent['data']) {
+      if (isDisabled) return;
+
+      events.emit<FormSubmitEvent>('form_submit', payload);
     },
   };
 

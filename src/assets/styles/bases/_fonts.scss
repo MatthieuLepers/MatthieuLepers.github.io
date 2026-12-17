@@ -61,7 +61,7 @@
   font-display: block;
 }
 
-@mixin font-family($font: 'Open Sans', $weight: 400, $serif: false, $italic: false) {
+@mixin font-family($font: 'Space Grotesk', $weight: 400, $serif: false, $italic: false) {
   @if $serif {
     font-family: #{$font}, serif;
   } @else {

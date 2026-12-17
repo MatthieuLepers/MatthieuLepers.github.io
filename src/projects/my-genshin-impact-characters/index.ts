@@ -5,7 +5,7 @@ export const project = {
   id: 'my-genshin-impact-characters',
   name: {
     'fr-FR': 'My Genshin Impact Characters',
-    'en-EN': 'My Genshin Impact Characters',
+    'en-GB': 'My Genshin Impact Characters',
   },
   description: {
     'fr-FR': [
@@ -13,7 +13,7 @@ export const project = {
       'Modélisation des entités, calcul dynamique d’objectifs et suivi de progression personnalisée.',
       'Conception d’une interface orientée productivité, distribuée en application standalone.',
     ].join('\n'),
-    'en-EN': [
+    'en-GB': [
       'Cross-platform desktop application designed for managing and optimizing complex datasets.',
       'Entity modeling, dynamic goal calculation and personalized progression tracking.',
       'Productivity-oriented interface distributed as a standalone application.',
@@ -39,7 +39,7 @@ export const project = {
       label: 'Vue.JS',
       tooltip: {
         'fr-FR': 'Vue 3',
-        'en-EN': 'Vue 3',
+        'en-GB': 'Vue 3',
       },
     },
     {
@@ -47,7 +47,7 @@ export const project = {
       label: 'Node.JS',
       tooltip: {
         'fr-FR': 'Node 22',
-        'en-EN': 'Node 22',
+        'en-GB': 'Node 22',
       },
     },
     { logo: '/img/svg/electronjs.svg', label: 'Electron.JS' },
@@ -64,7 +64,7 @@ export const project = {
       label: 'Electron.JS',
       tooltip: {
         'fr-FR': 'App standalone pour Windows, Linux et MacOS',
-        'en-EN': 'Standalone app for Windows, Linux and macOS',
+        'en-GB': 'Standalone app for Windows, Linux and macOS',
       },
     },
     {
@@ -72,7 +72,7 @@ export const project = {
       label: 'GitHub',
       tooltip: {
         'fr-FR': 'GitHub Pages via GitHub Actions',
-        'en-EN': 'GitHub Pages using GitHub Actions',
+        'en-GB': 'GitHub Pages using GitHub Actions',
       },
     },
   ],

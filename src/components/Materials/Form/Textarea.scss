@@ -1,0 +1,149 @@
+@use '~styles/utilities' as *;
+
+.m-form-textarea {
+  &--box {
+    &.m-form-textarea--adornment {
+      .m-form-textarea__container {
+        padding-right: rem(56px);
+      }
+    }
+
+    &.m-form-textarea--invalid:not(&.m-form-textarea--disabled) {
+      .m-form-textarea__label {
+        color: color(danger300);
+      }
+
+      .m-form-textarea__container {
+        border-bottom-color: color(danger300);
+      }
+    }
+
+    &.m-form-textarea--focus{
+      .m-form-textarea__label {
+        color: color(primary300);
+      }
+
+      .m-form-textarea__container {
+        border-bottom-color: color(primary300);
+      }
+    }
+
+    &.m-form-textarea--valid:not(&.m-form-textarea--disabled) {
+      .m-form-textarea__label {
+        color: color(success300);
+      }
+
+      .m-form-textarea__container {
+        border-bottom-color: color(success300);
+      }
+    }
+
+    &.m-form-textarea--empty:not(.m-form-textarea--focus) {
+      .m-form-textarea__label {
+        @include set-font-scale('s');
+        transform: translateY(26px);
+        padding: rem(12px) 0;
+        background-color: inherit;
+      }
+    }
+
+    &.m-form-textarea--required:not(&.m-form-textarea--disabled) {
+      .m-form-textarea__label::after {
+        content: '*';
+        @include set-font-scale('xs');
+        color: color(danger300);
+        margin-left: rem(4px);
+      }
+    }
+
+    &.m-form-textarea--disabled,
+    &.m-form-textarea--readonly {
+      .m-form-textarea__label,
+      .m-form-textarea__adornment {
+        color: color(text300);
+      }
+
+      .m-form-textarea__container {
+        border-bottom-color: color(grey500);
+        background-color: color(grey700);
+      }
+    }
+
+    .m-form-textarea {
+      &__container {
+        @include transition(border-color .2s ease);
+        display: flex;
+        flex-direction: column-reverse;
+        position: relative;
+        background-color: color(text300);
+        padding: rem(8px) rem(12px);
+        border-bottom: 2px solid color(grey600);
+        border-radius: 2px 2px 0 0;
+        min-height: 56px;
+        overflow: hidden;
+      }
+
+      &__label {
+        @include set-font-scale('xs');
+        @include transition(all .2s ease);
+        font-weight: 500;
+        color: color(primary900);
+        width: 100%;
+      }
+
+      &__adornment {
+        @include set-font-scale('m');
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 56px;
+        height: 56px;
+        color: color(primary900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 2px;
+
+        &--clickable {
+          @include make-accessibility-background;
+        }
+      }
+    }
+
+    .m-form-textarea__counter {
+      @include set-font-scale('xxs');
+      font-weight: 400;
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      text-align: right;
+      color: color(grey600);
+      z-index: 1;
+
+      &--warning {
+        color: color(warning300);
+      }
+
+      &--danger {
+        color: color(danger300);
+      }
+    }
+
+    textarea {
+      @include font-family('Space Grotesk');
+      @include set-font-scale('xs');
+      font-weight: 500;
+      padding: 0;
+      margin-top: 2px;
+      background-color: inherit;
+      box-shadow: none;
+      outline: none;
+      color: color(primary900);
+      min-height: 170px;
+
+      @include placeholder {
+        color: color(grey600);
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
-import { Particle } from './Particle';
 import { QuadTreeNode } from './geometry/QuadTree';
 import { Vector2D } from './geometry/Vector2D';
+import { Particle } from './Particle';
 
 interface IWorkerOptions {
   drawQuadTree: boolean;
@@ -133,7 +133,7 @@ const step = () => {
   let initialTreeMs = 0;
 
   if (particles.length > QuadTreeNode.EXACT_GRAVITY_THRESHOLD) {
-    let startedAt = performance.now();
+    const startedAt = performance.now();
     quadTree.clear();
     quadTree.insertAll(particles);
     initialTreeMs = performance.now() - startedAt;
@@ -178,11 +178,13 @@ const step = () => {
     frameTotalMs: performance.now() - frameStartedAt,
   };
 
-  const shouldLogFrame = frameCount <= 10
-    || (frameCount <= 100 && frameCount % 10 === 0)
-    || frameCount % 60 === 0;
-  if (shouldLogFrame) {
-    console.info('[GravitySimulation Worker] Performance (last frame)', diagnostics);
+  if (import.meta.env.DEV) {
+    const shouldLogFrame = frameCount <= 10
+      || (frameCount <= 100 && frameCount % 10 === 0)
+      || frameCount % 60 === 0;
+    if (shouldLogFrame) {
+      console.info('[GravitySimulation Worker] Performance (last frame)', diagnostics);
+    }
   }
 
   publishSnapshot(achievements);

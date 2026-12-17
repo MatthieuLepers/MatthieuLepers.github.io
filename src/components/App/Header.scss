@@ -66,10 +66,13 @@
     }
   }
 
+  &__interactive {
+    pointer-events: all;
+  }
+
   &__social {
     display: flex;
     gap: rem(8px);
-    pointer-events: all;
 
     a,
     img {

@@ -12,3 +12,12 @@ export default abstract class AbstractEntity<T extends EntityData> {
     });
   }
 }
+
+export type EntityInstance<T extends EntityData> = AbstractEntity<T> & T;
+
+export function createEntity<T extends EntityData>() {
+  return AbstractEntity as new (
+    data: T,
+    ignoreMapping?: string[],
+  ) => EntityInstance<T>;
+}

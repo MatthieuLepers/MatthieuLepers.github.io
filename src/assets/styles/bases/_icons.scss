@@ -29,6 +29,8 @@ $icons: (
   pause       : ('icomoon', '\e90c'),
   info        : ('icomoon', '\e90d'),
   close       : ('icomoon', '\e90e'),
+  handshake   : ('icomoon', '\e90f'),
+  file        : ('icomoon', '\e910'),
 );
 
 @mixin icon($iconName) {

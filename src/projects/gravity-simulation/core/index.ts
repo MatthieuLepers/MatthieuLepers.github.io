@@ -43,9 +43,9 @@ export class GravitySimulationTask extends Task {
 
   private particleCount = 0;
 
-  private particleData = new Float32Array(0);
+  private particleData: Float32Array<ArrayBufferLike> = new Float32Array(0);
 
-  private treeData = new Float32Array(0);
+  private treeData: Float32Array<ArrayBufferLike> = new Float32Array(0);
 
   private centerOfMass = { x: 0, y: 0 };
 
@@ -203,7 +203,7 @@ export class GravitySimulationTask extends Task {
     ctx.restore();
   }
 
-  async frame() {
+  frame() {
     if (!this.canvas) return;
 
     if (!this.ctx) {

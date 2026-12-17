@@ -3,10 +3,10 @@
 .app-hero {
   width: 100%;
   height: 100dvh;
-  background-image: url('/img/hero.png');
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: cover;
+  // background-image: url('/img/hero.png');
+  // background-repeat: no-repeat;
+  // background-position: center bottom;
+  // background-size: cover;
   padding-top: rem(64px);
 
   @include set-from-screen('s') {

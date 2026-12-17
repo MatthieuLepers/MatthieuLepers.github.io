@@ -5,7 +5,7 @@ export const project = {
   id: 'mcd-save-editor',
   name: {
     'fr-FR': 'MCD Save Editor',
-    'en-EN': 'MCD Save Editor',
+    'en-GB': 'MCD Save Editor',
   },
   description: {
     'fr-FR': [
@@ -13,7 +13,7 @@ export const project = {
       'Reverse engineering des structures de données, parsing et transformation de formats binaires/JSON.',
       'Interface multiplateforme orientée utilisateur, avec distribution en application standalone.',
     ].join('\n'),
-    'en-EN': [
+    'en-GB': [
       'Desktop application built with Electron for editing and manipulating complex save files.',
       'Reverse engineering of data structures, parsing and transformation of binary/JSON formats.',
       'Cross-platform user-oriented interface distributed as a standalone application.',
@@ -39,7 +39,7 @@ export const project = {
       label: 'Vue.JS',
       tooltip: {
         'fr-FR': 'Vue 3',
-        'en-EN': 'Vue 3',
+        'en-GB': 'Vue 3',
       },
     },
     {
@@ -47,7 +47,7 @@ export const project = {
       label: 'Node.JS',
       tooltip: {
         'fr-FR': 'Node 22',
-        'en-EN': 'Node 22',
+        'en-GB': 'Node 22',
       },
     },
     { logo: '/img/svg/typescript.svg', label: 'TypeScript' },
@@ -65,7 +65,7 @@ export const project = {
       label: 'Electron.JS',
       tooltip: {
         'fr-FR': 'App standalone pour Windows',
-        'en-EN': 'Standalone app for Windows',
+        'en-GB': 'Standalone app for Windows',
       },
     },
     {
@@ -73,7 +73,7 @@ export const project = {
       label: 'GitHub',
       tooltip: {
         'fr-FR': 'GitHub Pages via GitHub Actions',
-        'en-EN': 'GitHub Pages using GitHub Actions',
+        'en-GB': 'GitHub Pages using GitHub Actions',
       },
     },
   ],
@@ -83,7 +83,7 @@ export const project = {
       label: 'Illustrator',
       tooltip: {
         'fr-FR': 'Création et retouche d’icônes',
-        'en-EN': 'Icon creation and editing',
+        'en-GB': 'Icon creation and editing',
       },
     },
   ],
