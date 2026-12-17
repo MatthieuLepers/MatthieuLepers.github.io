@@ -1,110 +1,252 @@
 <template>
-  <main class="home-view">
-    <AppHeader />
+  <main class="home" ref="root">
+    <AppHeader>
+      {{ t('Home.headerTitle') }}
+    </AppHeader>
 
-    <AchivementMenu v-if="achievementsStore.actions.hasAnyAchievements()" />
-    <AchievementArea />
-
-    <AppHero />
-
-    <AppNavigation />
-
-    <AppProject
-      v-for="(project, i) in projects"
-      :key="project.id"
-      :project="project"
-      @showMediaCarousel="actions.handleShowMediaCarousel"
+    <GalaxySvgAnimation
+      ref="animation"
+      :translationX="translationX"
+      :translationY="translationY"
+      :animationWidth="viewportWidth"
+      :animationHeight="viewportHeight"
+      :zoom="zoom"
+      :starPopulation="200"
+      :autoRotate="autoRotate"
     >
-      <template #prev>
-        <button
-          class="scroll-button scroll-button--up"
-          :title="i === 0 ? t('Page.backToPresentation') : t('Page.previousProject')"
-          @click="appStore.actions.scrollToScreen(appStore.state.currentIndex - 1, 'project_arrow_up')"
-        >
-          <ScrollIndicator direction="up" />
-        </button>
+      <template #destination="{ project3D, svgElement }">
+        <DestinationIndicator
+          :srcElement="hoveredButton"
+          :destPoint="destPoint"
+          :project3D="project3D"
+          :svgElement="svgElement"
+        />
       </template>
-      <template #next v-if="projects?.[i + 1]">
-        <button
-          class="scroll-button scroll-button--down"
-          :title="t('Page.nextProject')"
-          @click="appStore.actions.scrollToScreen(appStore.state.currentIndex + 1, 'project_arrow_down')"
-        >
-          <ScrollIndicator direction="down" />
-        </button>
-      </template>
-    </AppProject>
+    </GalaxySvgAnimation>
 
-    <AppMediaCarousel
-      :open="state.open"
-      :current="state.currentMediaIndex"
-      :medias="state.currentProject?.medias ?? []"
-      @close="actions.handleCloseMediaCarousel"
-    />
+    <nav class="navigation">
+      <h2 class="navigation__title">
+        {{ t('Home.menu.title') }}
+      </h2>
+
+      <div class="navigation__buttons">
+        <router-link
+          custom
+          :to="{ name: 'Portfolio' }"
+          v-slot="{ navigate }"
+        >
+          <button
+            ref="porfolioButton"
+            :class="GenerateModifiers('navigation__button', {
+              hover: hoveredButton?.dataset.id === 'portfolio',
+            })"
+            data-id="portfolio"
+            @mouseover="actions.handleSetHoverButton"
+            @focus="actions.handleSetHoverButton"
+            @click="actions.handleClick($event, navigate)"
+          >
+            {{ t('Home.menu.portfolioBtn') }}
+          </button>
+        </router-link>
+
+        <router-link
+          v-for="obj in MENU_LINKS"
+          :key="obj.id"
+          custom
+          :to="{ name: obj.routeName }"
+          v-slot="{ navigate }"
+        >
+          <button
+            :class="GenerateModifiers('navigation__button', {
+              hover: hoveredButton?.dataset.id === obj.id,
+            })"
+            :data-id="obj.id"
+            @mouseover="actions.handleSetHoverButton"
+            @focus="actions.handleSetHoverButton"
+            @click="actions.handleClick($event, navigate)"
+          >
+            {{ obj.label }}
+          </button>
+        </router-link>
+      </div>
+    </nav>
   </main>
 </template>
 
 <script setup lang="ts">
+import { gsap } from 'gsap';
 import {
   computed,
+  nextTick,
   onBeforeMount,
+  onBeforeUnmount,
   onMounted,
-  reactive,
+  ref,
+  watch,
 } from 'vue';
 import { useI18n } from 'vue-i18n';
+import type { NavigationFailure } from 'vue-router';
 
-import AchievementArea from '@/components/Achievements/Area.vue';
-import AchivementMenu from '@/components/Achievements/Menu.vue';
 import AppHeader from '@/components/App/Header.vue';
-import AppHero from '@/components/App/Hero.vue';
-import AppMediaCarousel from '@/components/App/MediaCarousel.vue';
-import AppNavigation from '@/components/App/Navigation.vue';
-import AppProject from '@/components/App/Project.vue';
-import ScrollIndicator from '@/components/Svg/ScrollIndicator.vue';
+import GalaxySvgAnimation from '@/views/AnimationPage/animations/Galaxy/index.vue';
+import DestinationIndicator from '@/views/HomePage/DestinationIndicator.vue';
 
-import { mobileScrollTracker } from '@/core/analytics/MobileScrollTracker';
-import { analyticsStore } from '@/core/analytics/store';
-import { achievementsStore } from '@/core/entities/achievement/store';
-import type { IProject } from '@/core/entities/project/i';
-import { appStore } from '@/core/stores/appStore';
+import { debounce } from '@/core/utils';
+import { type Breakpoint, useBreakpoint } from '@/composables/useBreakpoint';
 
-defineOptions({ name: 'HomePage' });
+import type { Vector3 } from '@/views/AnimationPage/animations/utils';
 
-const { t } = useI18n();
+type AnimationConfig = {
+  zoom?: number;
+  translationX?: number;
+  translationY?: number;
+};
 
-const state = reactive<{
-  open: boolean;
-  currentProject: IProject | null;
-  currentMediaIndex: number;
-}>({
-  open: false,
-  currentProject: null,
-  currentMediaIndex: 0,
-});
-
-const projects = computed(() => appStore.state.projects.slice(1));
-
-const actions = {
-  handleShowMediaCarousel(project: IProject, mediaIndex: number) {
-    state.open = true;
-    state.currentProject = project;
-    state.currentMediaIndex = mediaIndex;
+const breakpointConfigs: Partial<Record<Breakpoint, AnimationConfig>> = {
+  xxs: {
+    zoom: 0.8,
+    translationX: 0.5,
+    translationY: 0.7,
   },
-  handleCloseMediaCarousel() {
-    state.open = false;
-    state.currentMediaIndex = 0;
+  xs: {
+    zoom: 0.9,
+    translationX: 0.5,
+    translationY: 0.75,
+  },
+  s: {
+    translationX: 0.75,
+    translationY: 0.5,
+  },
+  m: {
+    zoom: 1.5,
+    translationX: 0.7,
+  },
+  l: {
+    translationX: 0.65,
+  },
+  xl: {
+    zoom: 2.35,
+    translationX: 0.55,
   },
 };
 
+const { t } = useI18n();
+
+// I don't like that method...
+const { currentBreakpoint, resolveConfig } = useBreakpoint();
+
+const viewportWidth = ref(0);
+const viewportHeight = ref(0);
+const zoom = ref(2.35);
+const autoRotate = ref(true);
+const translationX = ref(0.55);
+const translationY = ref(0.5);
+
+const root = ref<HTMLElement | null>(null);
+const animation = ref<InstanceType<typeof GalaxySvgAnimation>>();
+const porfolioButton = ref<HTMLButtonElement | null>(null);
+const hoveredButton =  ref<HTMLButtonElement | null>(null);
+
+const P3: Record<string, Vector3> = {
+  portfolio: { x: 120, y: 0, z: -95 },
+  collaboration: { x: 140, y: 0, z: -75 },
+  animations: { x: (viewportWidth.value / 2) + 5, y: 0, z: (viewportHeight.value / 2) - 5 },
+  comment: { x: -35, y: 0, z: 150 },
+};
+
+const MENU_LINKS = [
+  {
+    routeName: 'Collaboration',
+    id: 'collaboration',
+    label: t('Home.menu.collaborationBtn'),
+  },
+  {
+    routeName: 'Animations',
+    id: 'animations',
+    label: t('Home.menu.animationsBtn'),
+  },
+  // {
+  //   routeName: 'Comment',
+  //   id: 'comment',
+  //   label: t('Home.menu.commentBtn'),
+  // },
+];
+
+const destPoint = computed(() => P3[hoveredButton.value?.dataset.id ?? 'portfolio']);
+
+const zoomOrigin = computed(() => animation.value?.project3D(destPoint.value));
+
+const actions = {
+  handleClick(e: Event, navigate: (e?: MouseEvent | undefined) => Promise<void | NavigationFailure>) {
+    actions.handleSetHoverButton(e);
+    autoRotate.value = false;
+
+    if (!animation.value || !zoomOrigin.value) return;
+
+    const { x, y } = zoomOrigin.value;
+
+    const transform = { scale: 1 };
+
+    gsap.to(transform, {
+      scale: 80,
+      duration: 1.5,
+      ease: 'power2.inOut',
+      onUpdate() {
+        const progress = this.progress();
+
+        const opacity = gsap.utils.clamp(0, 1, (progress - 0.5) / (0.8 - 0.5));
+
+        animation.value!.galaxyGroup!.setAttribute(
+          'transform',
+          `translate(${x * (1 - transform.scale)}, ${y * (1 - transform.scale)}) scale(${transform.scale})`,
+        );
+
+        root.value!.style.setProperty('--transition-opacity', String(opacity));
+      },
+      onComplete: () => {
+        navigate();
+      },
+    });
+  },
+  handleSetHoverButton(e: Event) {
+    hoveredButton.value = null;
+
+    if (e.target) {
+      const target = e.target as HTMLButtonElement;
+      hoveredButton.value = target;
+    }
+  },
+  resize() {
+    viewportWidth.value = window.innerWidth;
+    viewportHeight.value = window.innerHeight;
+  },
+};
+
+watch(currentBreakpoint, (newBreakpoint, oldBreakpoint) => {
+  if (newBreakpoint === oldBreakpoint) return;
+  const config = resolveConfig(breakpointConfigs);
+
+  if (config.zoom) zoom.value = config.zoom;
+  if (config.translationX) translationX.value = config.translationX;
+  if (config.translationY) translationY.value = config.translationY;
+}, { immediate: true });
+
+const handleResizeDebounced = debounce(actions.resize, 100);
+
 onBeforeMount(() => {
-  analyticsStore.actions.onLand();
-  analyticsStore.actions.onEnterSection({
-    type: 'hero',
-  });
+  actions.resize();
+
+  window.addEventListener('resize', handleResizeDebounced);
 });
 
-onMounted(() => {
-  mobileScrollTracker.setup();
+onMounted(async () => {
+  await nextTick();
+
+  hoveredButton.value = porfolioButton.value;
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleResizeDebounced);
 });
 </script>
 

@@ -1,7 +1,7 @@
-import enEN from '@/i18n/en-EN';
+import enGB from '@/i18n/en-GB';
 import frFR from '@/i18n/fr-FR';
 
 export default {
-  'en-EN': enEN,
+  'en-GB': enGB,
   'fr-FR': frFR,
 };

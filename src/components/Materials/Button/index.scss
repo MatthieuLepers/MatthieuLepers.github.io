@@ -23,6 +23,7 @@
 }
 
 .m-button {
+  @include font-family('Space Grotesk');
   min-height: 40px;
   border-radius: 20px;
   padding: 0 rem(8px);

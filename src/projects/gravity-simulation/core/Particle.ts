@@ -1,5 +1,3 @@
-import { achievementsStore } from '@/core/entities/achievement/store';
-
 import { Vector2D } from './geometry/Vector2D';
 
 export interface IBody {
@@ -70,6 +68,9 @@ export class Particle {
 
   public draw: (ctx: CanvasRenderingContext2D, particle: Particle) => void;
 
+  /** Achievement identifiers produced by physical events; consumed by the main thread. */
+  public pendingAchievements: string[] = [];
+
   constructor({
     position,
     velocity,
@@ -102,12 +103,26 @@ export class Particle {
     this.update();
   }
 
-  computeGravitationalForce(body: IBody): Vector2D {
-    const direction = body.position.sub(this.position);
-    const dist = Math.max(direction.length(), 0.1);
-    const forceMagnitude = (G * this.mass * body.mass) / (dist ** 2);
+  accumulateGravitationalForce(body: IBody, accumulator: { x: number; y: number }) {
+    const dx = body.position.x - this.position.x;
+    const dy = body.position.y - this.position.y;
+    const directionLength = Math.hypot(dx, dy);
+    const distance = Math.max(directionLength, 0.1);
 
-    return direction.normalize().mult(forceMagnitude);
+    if (directionLength === 0) {
+      return;
+    }
+
+    const forceMagnitude = (G * this.mass * body.mass) / (distance ** 2);
+
+    accumulator.x += (dx / directionLength) * forceMagnitude;
+    accumulator.y += (dy / directionLength) * forceMagnitude;
+  }
+
+  computeGravitationalForce(body: IBody): Vector2D {
+    const force = { x: 0, y: 0 };
+    this.accumulateGravitationalForce(body, force);
+    return new Vector2D(force.x, force.y);
   }
 
   collideWith(p: Particle): boolean {
@@ -141,7 +156,7 @@ export class Particle {
         this.size += Math.cbrt(p.size) / p.mass;
 
         if (this.size >= this.canvas.height - 20) {
-          achievementsStore.actions.acquireByProject('Gravity Simulation', 'gargantua');
+          this.pendingAchievements.push('gargantua');
         }
       }
     }
@@ -183,7 +198,7 @@ export class Particle {
       this.size = 3;
       this.color = '#ff4d3b';
       this.draw = DRAW.STAR;
-      achievementsStore.actions.acquireByProject('Gravity Simulation', 'red_dwarf');
+      this.pendingAchievements.push('red_dwarf');
     }
   }
 
@@ -192,7 +207,7 @@ export class Particle {
       this.size = 5;
       this.color = '#ff0';
       this.draw = DRAW.STAR;
-      achievementsStore.actions.acquireByProject('Gravity Simulation', 'yellow_dwarf');
+      this.pendingAchievements.push('yellow_dwarf');
     }
   }
 
@@ -202,7 +217,7 @@ export class Particle {
       this.color = '#000';
       this.strokeColor = '#fff';
       this.draw = DRAW.BLACK_HOLE;
-      achievementsStore.actions.acquireByProject('Gravity Simulation', 'black_hole');
+      this.pendingAchievements.push('black_hole');
     }
   }
 

@@ -5,6 +5,8 @@
 
   &--default {
     &.m-form-toggle--left {
+      width: fit-content;
+
       &.m-form-toggle {
         @include make-accessibility-shadow {
           width: 40px;
@@ -51,7 +53,7 @@
         }
 
         &::after {
-          right: 20spx;
+          right: 20px;
         }
       }
     }
@@ -71,7 +73,7 @@
 
       &:checked+.m-form-toggle__label {
         &::before {
-          background-color: color(secondary200);
+          background-color: color(primary300);
         }
 
         &::after {
@@ -102,7 +104,7 @@
         width: 40px;
         height: 24px;
         border-radius: 16px;
-        background-color: color(grey800);
+        background-color: color(grey700);
         top: 0;
       }
 

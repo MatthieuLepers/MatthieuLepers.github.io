@@ -1,7 +1,9 @@
 <template>
   <fieldset class="m-form-fieldset">
     <legend class="m-form-fieldset__legend">
-      <slot name="legend">{{ props.legend }}</slot>
+      <slot name="legend">
+        {{ props.legend }}
+      </slot>
     </legend>
     <div class="m-form-fieldset__content">
       <slot />
@@ -9,12 +11,17 @@
   </fieldset>
 </template>
 
-<script setup>
+<script setup lang="ts">
 defineOptions({ name: 'FormFieldSet' });
 
-const props = defineProps({
-  legend: { type: String, default: null },
-});
+defineSlots<{
+  default: () => void;
+  legend: () => void;
+}>();
+
+const props = defineProps<{
+  legend?: string;
+}>();
 </script>
 
 <style lang="scss" src="./FieldSet.scss">

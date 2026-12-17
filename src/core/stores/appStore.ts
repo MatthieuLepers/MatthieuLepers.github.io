@@ -1,11 +1,10 @@
 import { gsap } from 'gsap';
-import { computed,reactive } from 'vue';
+import { computed, reactive } from 'vue';
 
 import type { SectionEventOrigin } from '@/core//analytics/types';
 import { analyticsStore } from '@/core/analytics/store';
 import { Project } from '@/core/entities/project';
 import type { IProject } from '@/core/entities/project/i';
-import { ProcessManager } from '@/core/ProcessManager';
 
 import i18n from '@/plugins/i18n';
 
@@ -20,8 +19,6 @@ interface IState {
 }
 
 const useAppStore = () => {
-  const processManager = new ProcessManager();
-
   const state = reactive<IState>({
     projects: [],
     oldIndex: 0,
@@ -71,7 +68,6 @@ const useAppStore = () => {
 
   return {
     state,
-    processManager,
     hasPrevScreen,
     hasNextScreen,
     actions,

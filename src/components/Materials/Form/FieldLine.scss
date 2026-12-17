@@ -1,0 +1,41 @@
+@use 'sass:math';
+
+@use '~styles/utilities' as *;
+
+$field-line-gap: 8px;
+
+@mixin field-line-sized($size: 1) {
+  @if ($size > 1) {
+    &--#{$size} {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+
+      .m-form-field-container {
+        width: 100%;
+
+        @include set-from-screen('s') {
+          width: calc(#{math.div(100%, $size)} - #{math.div($field-line-gap * ($size - 1), $size)});
+        }
+      }
+    }
+  }
+}
+
+.m-form-field-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(8px);
+  justify-content: space-between;
+  width: 100%;
+  height: fit-content;
+
+  &:not(:last-of-type) {
+    margin-bottom: 8px;
+  }
+
+  @for $i from 2 through 4 {
+    @include field-line-sized($i);
+  }
+}

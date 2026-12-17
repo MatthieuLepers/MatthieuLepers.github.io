@@ -3,11 +3,26 @@
     small: appStore.state.currentIndex > 0,
   })">
     <Container class="app-header__container">
-      <span class="app-header__title">
-        Matthieu LEPERS
+      <span class="app-header__title" v-if="!props.hideTitle">
+        <slot />
       </span>
+      <router-link
+        v-else
+        :to="{ name: 'Home' }"
+        custom
+        v-slot="{ navigate }"
+      >
+        <button
+          class="app-header__interactive"
+          type="button"
+          @click="navigate"
+        >
+          <span v-icon:arrow-left />
+          {{ t('Header.backButton') }}
+        </button>
+      </router-link>
 
-      <div class="app-header__social">
+      <div class="app-header__social app-header__interactive">
         <a
           href="https://www.linkedin.com/in/matthieu-lepers/"
           target="_blank"
@@ -64,9 +79,19 @@ import { appStore } from '@/core/stores/appStore';
 
 defineOptions({ name: 'AppHeader' });
 
+defineSlots<{
+  default(): void;
+}>();
+
 const { t, locale, availableLocales } = useI18n();
 const router = useRouter();
 const route = useRoute();
+
+const props = withDefaults(defineProps<{
+  hideTitle?: boolean;
+}>(), {
+  hideTitle: false,
+});
 
 const filteredLocale = computed(() => availableLocales.filter((l) => l !== locale.value));
 
@@ -77,6 +102,7 @@ const actions = {
       name: route.name,
       params: route.params,
       query: {
+        ...route.query,
         lang: iso,
       },
     });

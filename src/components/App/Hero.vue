@@ -1,5 +1,7 @@
 <template>
   <section class="app-hero screen">
+    <HeroParallax />
+
     <Container class="app-hero__container flexy">
       <div class="app-hero__left flexy__col flexy__col--full flexy__col--1of2@from-m">
         <h1 class="app-hero__title">
@@ -12,16 +14,18 @@
         </h1>
 
         <div class="app-hero__actions">
-          <a
-            href="https://calendly.com/matthieu-lepers/prise-de-contact"
-            target="_blank"
-            class="cta cta--filled"
-            @click="analyticsStore.actions.onSocialCTAClick({
-              type: 'calendly',
-            })"
+          <router-link
+            :to="{ name: 'Collaboration' }"
+            custom
+            v-slot="{ navigate }"
           >
-            {{ t('Hero.youGetAProject') }}
-          </a>
+            <button
+              class="cta cta--filled"
+              @click="navigate"
+            >
+              {{ t('Hero.youGetAProject') }}
+            </button>
+          </router-link>
         </div>
       </div>
 
@@ -68,10 +72,10 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import HeroParallax from '@/components/App/HeroParallax.vue';
 import Container from '@/components/Container.vue';
 import ScrollIndicator from '@/components/Svg/ScrollIndicator.vue';
 
-import { analyticsStore } from '@/core/analytics/store';
 import { appStore } from '@/core/stores/appStore';
 
 defineOptions({ name: 'AppHero' });

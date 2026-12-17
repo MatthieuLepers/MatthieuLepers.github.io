@@ -5,7 +5,7 @@ export const project = {
   id: 'vue-photos',
   name: {
     'fr-FR': 'GED Multimédia',
-    'en-EN': 'Multimedia Plateform',
+    'en-GB': 'Multimedia Plateform',
   },
   description: {
     'fr-FR': [
@@ -13,7 +13,7 @@ export const project = {
       'Gestion sécurisée des médias (upload chunké, traitement vidéo, queues Redis), architecture conteneurisée et déploiement Docker/Nginx.',
       'Une version de démo est disponible pour découvrir la plateforme.',
     ].join('\n'),
-    'en-EN': [
+    'en-GB': [
       'Design and development of a self-hosted multimedia platform built as a complete product: front-end, BFF, REST API and infrastructure.',
       'Secure media management (chunked uploads, video processing, Redis queues), containerized architecture and Docker/Nginx deployment.',
       'A demo version is available to explore the platform.',
@@ -37,7 +37,7 @@ export const project = {
       label: 'Vue.JS',
       tooltip: {
         'fr-FR': 'Vue 3',
-        'en-EN': 'Vue 3',
+        'en-GB': 'Vue 3',
       },
     },
     { logo: '/img/svg/typescript.svg', label: 'TypeScript' },
@@ -47,7 +47,7 @@ export const project = {
       label: 'Node.JS',
       tooltip: {
         'fr-FR': 'Node 22',
-        'en-EN': 'Node 22',
+        'en-GB': 'Node 22',
       },
     },
     { logo: '/img/svg/nestjs.svg', label: 'NestJS' },
@@ -56,7 +56,7 @@ export const project = {
       label: 'Google Cloud',
       tooltip: {
         'fr-FR': 'OAuth et ReCaptcha',
-        'en-EN': 'OAuth and ReCaptcha',
+        'en-GB': 'OAuth and ReCaptcha',
       },
     },
     { logo: '/img/svg/vitejs.png', label: 'Vite' },
@@ -68,7 +68,7 @@ export const project = {
       label: 'TUS Protocol',
       tooltip: {
         'fr-FR': 'Upload de fichiers volumineux par chunks',
-        'en-EN': 'Uploading large files in chunks',
+        'en-GB': 'Uploading large files in chunks',
       },
     },
     { logo: '/img/svg/uppy.svg', label: 'Uppy' },
@@ -77,7 +77,7 @@ export const project = {
       label: 'Redis',
       tooltip: {
         'fr-FR': 'Gestion de queues avec bull',
-        'en-EN': 'Queue management with bull',
+        'en-GB': 'Queue management with bull',
       },
     },
     {
@@ -85,7 +85,7 @@ export const project = {
       label: 'Puppeteer',
       tooltip: {
         'fr-FR': 'Fallback pour le téléchargmement via URL',
-        'en-EN': 'Fallback for downloading via URL',
+        'en-GB': 'Fallback for downloading via URL',
       },
     },
     {
@@ -93,7 +93,7 @@ export const project = {
       label: 'ffmpeg',
       tooltip: {
         'fr-FR': 'Génération de miniatures et convertion vidéos',
-        'en-EN': 'Thumbnail generation and video conversion',
+        'en-GB': 'Thumbnail generation and video conversion',
       },
     },
     { logo: '/img/svg/svg.svg', label: 'SVG', abbreviation: 'Scalable Vector Graphics' },
@@ -102,7 +102,7 @@ export const project = {
       label: 'MJML',
       tooltip: {
         'fr-FR': 'Création emailings',
-        'en-EN': 'Email creation',
+        'en-GB': 'Email creation',
       },
     },
   ],
@@ -112,7 +112,7 @@ export const project = {
       label: 'Raspberry PI',
       tooltip: {
         'fr-FR': 'Raspberry PI 5 16Go',
-        'en-EN': 'Raspberry PI 5 16Go',
+        'en-GB': 'Raspberry PI 5 16Go',
       },
     },
     {
@@ -120,7 +120,7 @@ export const project = {
       label: 'Docker',
       tooltip: {
         'fr-FR': '4 containers : Front, BFF, Serveur TUS, BDD',
-        'en-EN': '4 containers: Front, BFF, TUS Server, Database',
+        'en-GB': '4 containers: Front, BFF, TUS Server, Database',
       },
     },
     {
@@ -128,7 +128,7 @@ export const project = {
       label: 'Nginx',
       tooltip: {
         'fr-FR': 'Reverse Proxy',
-        'en-EN': 'Reverse Proxy',
+        'en-GB': 'Reverse Proxy',
       },
     },
     { logo: '/img/svg/tus-protocol.svg', label: 'TUS Protocol' },
@@ -137,7 +137,7 @@ export const project = {
       label: 'OVH Cloud',
       tooltip: {
         'fr-FR': 'Gestion du nom de domaine',
-        'en-EN': 'Domain name management',
+        'en-GB': 'Domain name management',
       },
     },
   ],
@@ -147,7 +147,7 @@ export const project = {
       label: 'Illustrator',
       tooltip: {
         'fr-FR': 'Création d’illustrations SVG',
-        'en-EN': 'Creating SVG illustrations',
+        'en-GB': 'Creating SVG illustrations',
       },
     },
     { logo: '/img/svg/postman.svg', label: 'Postman' },
@@ -156,7 +156,7 @@ export const project = {
       label: 'ChatGPT',
       tooltip: {
         'fr-FR': 'Assitant technique',
-        'en-EN': 'Technical assistant',
+        'en-GB': 'Technical assistant',
       },
     },
   ],

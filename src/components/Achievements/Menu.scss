@@ -2,7 +2,7 @@
 
 .achivement-menu {
   --button-width: 42px;
-  --button-top: 39px;
+  --button-bottom: 39px;
   --button-left: 24px;
   display: none;
 
@@ -11,12 +11,12 @@
   }
 
   &--small {
-    --button-top: 19px;
+    --button-bottom: 19px;
   }
 
   &__button {
     position: fixed;
-    top: var(--button-top);
+    bottom: var(--button-bottom);
     left: var(--button-left);
     width: var(--button-width);
     height: var(--button-width);
@@ -35,17 +35,17 @@
 
   &__circle {
     position: fixed;
-    top: 0;
+    bottom: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
     background-color: rgba(color(primary800), .9);
-    clip-path: circle(0px at var(--button-top) var(--button-left));
+    clip-path: circle(0px at var(--button-bottom) calc(100% - var(--button-left)));
     transition: clip-path 0.5s ease-in-out;
     z-index: 900;
 
     &--open {
-      clip-path: circle(150vmax at var(--button-top) var(--button-left));
+      clip-path: circle(150vmax at var(--button-bottom) calc(100% - var(--button-left)));
     }
   }
 

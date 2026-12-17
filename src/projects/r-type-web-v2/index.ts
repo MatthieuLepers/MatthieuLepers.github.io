@@ -9,7 +9,7 @@ export const project = {
   id: 'r-type-web-v2',
   name: {
     'fr-FR': 'R-Type Web V2',
-    'en-EN': 'R-Type Web V2',
+    'en-GB': 'R-Type Web V2',
   },
   description: {
     'fr-FR': [
@@ -17,7 +17,7 @@ export const project = {
       'Conception d’un moteur temps réel sur HTML Canvas : rendu graphique, moteur physique, gestion des collisions et des projectiles.',
       'Architecture modulaire et évolutive, avec un focus particulier sur la performance et la structuration du code.',
     ].join('\n'),
-    'en-EN': [
+    'en-GB': [
       'Modern reinterpretation of a classic shoot’em up inspired by IREM (1987), fully developed in JavaScript.',
       'Custom real-time engine built on HTML Canvas: rendering pipeline, physics engine, collision and projectile systems.',
       'Modular and scalable architecture with a strong focus on performance and code structure.',
@@ -46,7 +46,7 @@ export const project = {
       label: 'Vue.JS',
       tooltip: {
         'fr-FR': 'Vue 3',
-        'en-EN': 'Vue 3',
+        'en-GB': 'Vue 3',
       },
     },
     { logo: '/img/svg/typescript.svg', label: 'TypeScript' },
@@ -59,7 +59,7 @@ export const project = {
       label: 'GitHub',
       tooltip: {
         'fr-FR': 'GitHub Pages via GitHub Actions',
-        'en-EN': 'GitHub Pages using GitHub Actions',
+        'en-GB': 'GitHub Pages using GitHub Actions',
       },
     },
   ],

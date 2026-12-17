@@ -1,0 +1,20 @@
+@use '~styles/utilities' as *;
+
+.withgui {
+  position: relative;
+
+  &__button {
+    @include font-family;
+    padding: rem(4px) rem(8px);
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background-color: color(primary900);
+    border-radius: 4px;
+    color: color(text300);
+
+    @include make-accessibility-shadow {
+      border-radius: 4px;
+    };
+  }
+}

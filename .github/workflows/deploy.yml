@@ -22,6 +22,7 @@ jobs:
       - name: Build project
         env:
           VITE_SERVER_BASE_URL: ${{ secrets.PORTFOLIO_API_BASE_URL }}
+          VITE_GOOGLE_RECAPTCHA_CLIENT: ${{ secrets.GOOGLE_RECAPTCHA_CLIENT }}
         run: npm run build
 
       - name: Deploy to GitHub Pages

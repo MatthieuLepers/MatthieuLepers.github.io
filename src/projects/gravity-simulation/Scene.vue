@@ -9,6 +9,17 @@
 
     <div v-if="state.started" class="scene__controls">
       <button
+        v-if="isDevelopment"
+        :class="GenerateModifiers('scene__btn', {
+          benchmark: true,
+        })"
+        type="button"
+        title="Benchmark Barnes-Hut sur l'instantané actuel"
+        @click.prevent.stop="actions.benchmark"
+      >
+        <span>BH</span>
+      </button>
+      <button
         :class="GenerateModifiers('scene__btn', {
           reset: true,
         })"
@@ -62,6 +73,7 @@
 <script setup lang="ts">
 import {
   getCurrentInstance,
+  markRaw,
   nextTick,
   onMounted,
   onUnmounted,
@@ -71,16 +83,18 @@ import {
 } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { appStore } from '@/core/stores/appStore';
+import { taskStore } from '@/core/stores/taskStore';
 import type { Task } from '@/core/tasks';
 
 import { GravitySimulationTask } from './core';
+import type { IGravityBenchmarkReport } from './core/geometry/QuadTree';
 import { Vector2D } from './core/geometry/Vector2D';
 
 const { t } = useI18n();
 const scene = ref<HTMLDivElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
 const $uid = getCurrentInstance()?.uid;
+const isDevelopment = import.meta.env.DEV;
 
 const state = reactive<{
   task: GravitySimulationTask | null;
@@ -98,66 +112,136 @@ const state = reactive<{
   started: false,
 });
 
+let benchmarkSnapshot = 0;
+const benchmarkSnapshots: IGravityBenchmarkReport[][] = [];
+
 const actions = {
   reset() {
     if (state.task) state.task.init();
   },
+  benchmark() {
+    state.task?.benchmarkGravity();
+  },
+};
+
+const handleMouseDown = (e: MouseEvent) => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  if (!canvas.value || !state.mouseTask) return;
+
+  state.mouseTask.enabled = true;
+  const { x, y } = canvas.value.getBoundingClientRect();
+  state.mousePos = new Vector2D(e.clientX - x, e.clientY - y);
+};
+
+const handleMouseUp = () => {
+  if (state.mouseTask) {
+    state.mouseTask.enabled = false;
+  }
 };
 
 watch(() => state.drawQuadTree, (drawQuadTree) => {
-  state.task!.options.drawQuadTree = drawQuadTree;
+  state.task!.setOptions({ drawQuadTree });
 });
 
 watch(() => state.trackCenterOfMass, (trackCenterOfMass) => {
-  state.task!.options.trackCenterOfMass = trackCenterOfMass;
+  state.task!.setOptions({ trackCenterOfMass });
 });
 
 watch(() => state.started, (started) => {
-  state.task!.enabled = started;
+  state.task!.setRunning(started);
 });
 
 onMounted(async () => {
-  state.task = new GravitySimulationTask(canvas.value, scene.value);
+  state.task = markRaw(new GravitySimulationTask(canvas.value, scene.value));
+
+  state.task.onBenchmarkResult = (reports) => {
+    benchmarkSnapshot += 1;
+    console.groupCollapsed(
+      `[GravitySimulation] Barnes-Hut benchmark — synthetic snapshot ${benchmarkSnapshot}`,
+    );
+
+    reports.forEach((report) => {
+      console.group(`${report.particles} particles`);
+      console.info('Benchmark protocol', {
+        particles: report.particles,
+        exactReferenceMs: report.exactReferenceMs,
+        exactWarmupRuns: report.exactWarmupRuns,
+        exactRepetitions: report.exactRepetitions,
+        barnesHutWarmupRuns: report.warmupRuns,
+        barnesHutRepetitions: report.repetitions,
+        referenceForceRms: report.referenceForceRms,
+        normalizedError: 'absolute force error / global RMS exact force × 100',
+      });
+      console.table(report.results.map((result) => ({
+        theta: result.theta,
+        exactReferenceMs: report.exactReferenceMs,
+        treeBuildMs: result.treeBuildMs,
+        aggregationMs: result.aggregationMs,
+        traversalMs: result.traversalMs,
+        barnesHutTotalMs: result.totalMs,
+        speedup: report.exactReferenceMs / result.totalMs,
+        nodesVisited: result.nodesVisited,
+        approximations: result.approximations,
+        exactInteractions: result.exactInteractions,
+        averageExactInteractionsPerParticle: result.averageExactInteractionsPerParticle,
+        normalizedErrorMeanPercent: result.normalizedErrorPercent.mean,
+        normalizedErrorMedianPercent: result.normalizedErrorPercent.median,
+        normalizedErrorP95Percent: result.normalizedErrorPercent.p95,
+        normalizedErrorMaxPercent: result.normalizedErrorPercent.max,
+      })));
+      console.groupEnd();
+    });
+
+    console.groupEnd();
+    benchmarkSnapshots.push(reports);
+
+    navigator.clipboard.writeText(JSON.stringify(benchmarkSnapshots, null, 2))
+      .then(() => {
+        console.info(
+          `Copied ${benchmarkSnapshots.length} benchmark snapshot(s) to clipboard.`,
+        );
+      })
+      .catch((error: unknown) => {
+        console.warn(
+          'Unable to copy benchmark snapshots to clipboard. The snapshots remain available in memory.',
+          error,
+        );
+        console.info('Benchmark snapshots JSON', benchmarkSnapshots);
+      });
+  };
 
   state.mouseTask = {
     id: `mousetask${$uid}`,
     enabled: false,
     async frame() {
       if (this.enabled) {
-        const particles = [...Array(3).keys()].map(() => state.task!.createParticleAt(Vector2D.randomPointAround(state.mousePos, 10)));
-        state.task!.particles.push(...particles);
+        state.task!.spawnParticlesAt(state.mousePos, 3);
       }
     },
   } as Task;
 
-  appStore.processManager.addTask(state.task);
-  appStore.processManager.addTask(state.mouseTask);
+  taskStore.addTask(state.task);
+  taskStore.addTask(state.mouseTask);
 
-  canvas.value?.addEventListener('mousedown', (e: MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    state.mouseTask!.enabled = true;
-    const { x, y } = canvas.value!.getBoundingClientRect();
-    state.mousePos = new Vector2D(e.clientX - x, e.clientY - y);
-  });
-  window.addEventListener('mouseup', () => {
-    state.mouseTask!.enabled = false;
-  });
+  canvas.value?.addEventListener('mousedown', handleMouseDown);
+  window.addEventListener('mouseup', handleMouseUp);
 
   await nextTick();
 
   const { width, height } = scene.value!.closest('.carousel__slide')!.getBoundingClientRect();
   state.task!.setCanvasSize(width, height);
   state.task!.init();
-
-  // Run first 2 frames then wait for user to click "start"
-  await state.task!.frame();
-  await state.task!.frame();
 });
 
 onUnmounted(() => {
-  appStore.processManager.removeTask(state.task!);
-  appStore.processManager.removeTask(state.mouseTask!);
+  canvas.value?.removeEventListener('mousedown', handleMouseDown);
+  window.removeEventListener('mouseup', handleMouseUp);
+
+  taskStore.removeTask(state.task!);
+  taskStore.removeTask(state.mouseTask!);
+  state.task!.dispose();
 });
 </script>
 

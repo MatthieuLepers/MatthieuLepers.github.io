@@ -1,7 +1,14 @@
-export abstract class Task {
-  public id: string = crypto.randomUUID();
+export type FGenerateFrame = (timestamp: number) => void;
 
-  public enabled: boolean = true;
+export class Task {
+  public readonly id = crypto.randomUUID();
+  public enabled = true;
 
-  abstract frame(): Promise<void>;
+  constructor(
+    private generateFrame?: FGenerateFrame,
+  ) {}
+
+  public frame(timestamp: number): void {
+    this.generateFrame?.(timestamp);
+  }
 }

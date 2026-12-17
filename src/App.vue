@@ -3,35 +3,27 @@
 </template>
 
 <script setup lang="ts">
-import { gsap } from 'gsap';
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import { onBeforeMount,onMounted } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
+import { onBeforeRouteUpdate } from 'vue-router';
 
 import { analyticsStore } from '@/core/analytics/store';
-import { achievementsStore } from '@/core/entities/achievement/store';
-import { appStore } from '@/core/stores/appStore';
-
-gsap.registerPlugin(ScrollToPlugin, MotionPathPlugin);
-
-onBeforeMount(async () => {
-  await appStore.actions.load();
-  await achievementsStore.actions.load();
-});
+import { taskStore } from '@/core/stores/taskStore';
 
 onMounted(() => {
-  analyticsStore.actions.setup();
-  appStore.processManager.start();
+  taskStore.start();
+});
 
-  window.addEventListener('wheel', (e) => {
-    if (appStore.state.isScrolling) return;
+onUnmounted(() => {
+  taskStore.stop();
+});
 
-    e.preventDefault();
-
-    const direction = e.deltaY > 0 ? 1 : -1;
-
-    appStore.actions.scrollToScreen(appStore.state.currentIndex + direction, 'scroll');
-  }, { passive: false });
+onBeforeRouteUpdate((to, from) => {
+  if (to.name !== from.name) {
+    analyticsStore.actions.onNavigationEvent({
+      from: from.name?.toString(),
+      to: to.name!.toString(),
+    });
+  }
 });
 </script>
 

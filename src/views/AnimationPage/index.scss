@@ -1,0 +1,136 @@
+@use '~styles/utilities' as *;
+
+.animation-view {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  padding-top: rem(48px);
+  padding-bottom: rem(12px);
+
+  .content {
+    margin: 0 auto;
+    width: calc(100% - 16px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(16px);
+
+    @include set-from-screen('s') {
+      width: auto;
+      padding: 0 rem(120px);
+    }
+
+    &__title {
+      @include set-font-scale('xl');
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: rem(16px);
+      width: 100%;
+
+      @include set-from-screen('s') {
+        @include set-font-scale('xxl');
+        margin-top: rem(42px);
+      }
+    }
+
+    &__left {
+      flex: 0 0 100%;
+      max-width: 100%;
+
+      @include set-from-screen('s') {
+        flex: 0 0 calc(30% - 8px);
+        max-width: calc(30% - 8px);
+      }
+    }
+
+    &__right {
+      flex: 0 0 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: rem(16px);
+
+      @include set-from-screen('s') {
+        flex: 0 0 calc(70% - 8px);
+        max-width: calc(70% - 8px);
+      }
+    }
+
+    &__nav {
+      padding: rem(24px) 0;
+      display: flex;
+      flex-direction: column;
+      gap: rem(16px);
+
+      &--s {
+        display: none;
+      }
+
+      @include set-from-screen('s') {
+        &--s {
+          display: flex;
+        }
+
+        &--xxs {
+          display: none;
+        }
+      }
+    }
+
+    &__button {
+      @include font-family;
+      padding: rem(16px) rem(8px);
+      width: 100%;
+      text-align: left;
+      position: relative;
+      outline: none;
+
+      &::before {
+        @include transition(width .2s ease-in-out);
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 0;
+        background-color: color(text300);
+        height: 2px;
+      }
+
+      &:focus,
+      &:hover,
+      &:active,
+      &--active {
+        font-weight: 600;
+
+        &::before {
+          width: 80%;
+        }
+      }
+    }
+  }
+
+  .animation {
+    padding: rem(24px) 0;
+
+    &__title {
+      @include set-font-scale('s');
+      margin-bottom: rem(16px);
+      font-weight: 600;
+      text-transform: uppercase;
+
+      @include set-from-screen('m') {
+        @include set-font-scale('l');
+      }
+    }
+
+    &__desc {
+      display: block;
+      @include set-font-scale('xxs');
+      margin-bottom: rem(16px);
+
+      @include set-from-screen('m') {
+        @include set-font-scale('s');
+      }
+    }
+  }
+}

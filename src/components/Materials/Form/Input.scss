@@ -1,0 +1,132 @@
+@use 'sass:color';
+
+@use '~styles/utilities' as *;
+
+.m-form-input {
+  &--box {
+    &.m-form-input--adornment {
+      .m-form-input__container {
+        padding-right: rem(56px);
+      }
+    }
+
+    &.m-form-input--invalid:not(&.m-form-input--disabled) {
+      .m-form-input__label {
+        color: color(danger300);
+      }
+
+      .m-form-input__container {
+        border-bottom-color: color(danger300);
+      }
+    }
+
+    &.m-form-input--focus {
+      .m-form-input__label {
+        color: color(primary300);
+      }
+
+      .m-form-input__container {
+        border-bottom-color: color(primary300);
+      }
+    }
+
+    &.m-form-input--valid:not(&.m-form-input--disabled) {
+      .m-form-input__label {
+        color: color(success300);
+      }
+
+      .m-form-input__container {
+        border-bottom-color: color(success300);
+      }
+    }
+
+    &.m-form-input--empty:not(.m-form-input--focus) {
+      .m-form-input__label {
+        @include set-font-scale('s');
+        transform: translateY(26px);
+        padding: rem(12px) 0;
+        background-color: inherit;
+      }
+    }
+
+    &.m-form-input--required:not(&.m-form-input--disabled) {
+      .m-form-input__label::after {
+        content: '*';
+        @include set-font-scale('xs');
+        color: color(danger300);
+        margin-left: rem(4px);
+      }
+    }
+
+    &.m-form-input--disabled,
+    &.m-form-input--readonly {
+      .m-form-input__label,
+      .m-form-input__adornment,
+      input {
+        color: color(text300);
+      }
+
+      .m-form-input__container {
+        border-bottom-color: color(grey500);
+        background-color: color(grey700);
+      }
+    }
+
+    .m-form-input {
+      &__container {
+        @include transition(border-color .2s ease);
+        display: flex;
+        flex-direction: column-reverse;
+        position: relative;
+        background-color: color(text300);
+        padding: rem(8px) rem(12px);
+        border-bottom: 2px solid color(grey600);
+        border-radius: 2px 2px 0 0;
+        height: 56px;
+        overflow: hidden;
+      }
+
+      &__label {
+        @include set-font-scale('xs');
+        @include transition(all .2s ease);
+        font-weight: 500;
+        color: color(primary900);
+        width: 100%;
+      }
+
+      &__adornment {
+        @include set-font-scale('m');
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 56px;
+        height: 56px;
+        color: color(primary900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 2px;
+
+        &--clickable {
+          @include make-accessibility-background;
+        }
+      }
+    }
+
+    input {
+      @include font-family('Space Grotesk');
+      @include set-font-scale('xs');
+      font-weight: 500;
+      padding: 0;
+      margin-top: 2px;
+      background-color: inherit;
+      box-shadow: none;
+      outline: none;
+      color: color(primary900);
+
+      @include placeholder {
+        color: color(grey600);
+      }
+    }
+  }
+}
