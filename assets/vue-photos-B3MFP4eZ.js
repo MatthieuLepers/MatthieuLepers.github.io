@@ -1,4 +1,4 @@
-import{g as e}from"./index-C5SMZbB_.js";import{r as t}from"./Svg-CE7owKD4.js";var n={id:`vue-photos`,name:{"fr-FR":`GED Multimédia`,"en-GB":`Multimedia Plateform`},description:{"fr-FR":`Conception d’une plateforme multimédia auto-hébergée, pensée comme un produit complet : front, BFF, API REST et infrastructure.
+import{g as e}from"./index-8aHMWeQ7.js";import{r as t}from"./Svg-BSeUPzdq.js";var n={id:`vue-photos`,name:{"fr-FR":`GED Multimédia`,"en-GB":`Multimedia Plateform`},description:{"fr-FR":`Conception d’une plateforme multimédia auto-hébergée, pensée comme un produit complet : front, BFF, API REST et infrastructure.
 Gestion sécurisée des médias (upload chunké, traitement vidéo, queues Redis), architecture conteneurisée et déploiement Docker/Nginx.
 Une version de démo est disponible pour découvrir la plateforme.`,"en-GB":`Design and development of a self-hosted multimedia platform built as a complete product: front-end, BFF, REST API and infrastructure.
 Secure media management (chunked uploads, video processing, Redis queues), containerized architecture and Docker/Nginx deployment.
