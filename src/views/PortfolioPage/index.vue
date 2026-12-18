@@ -121,7 +121,6 @@ onBeforeMount(async () => {
 
 onMounted(() => {
   mobileScrollTracker.setup();
-  analyticsStore.actions.setup();
 
   window.addEventListener('wheel', actions.handleWheel, { passive: false });
 });

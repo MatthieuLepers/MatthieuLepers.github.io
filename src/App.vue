@@ -3,11 +3,15 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue';
+import { onBeforeMount, onMounted, onUnmounted } from 'vue';
 import { onBeforeRouteUpdate } from 'vue-router';
 
 import { analyticsStore } from '@/core/analytics/store';
 import { taskStore } from '@/core/stores/taskStore';
+
+onBeforeMount(() => {
+  analyticsStore.actions.setup();
+});
 
 onMounted(() => {
   taskStore.start();
