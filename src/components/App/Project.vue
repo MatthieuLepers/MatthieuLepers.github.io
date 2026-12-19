@@ -58,6 +58,7 @@
               class="app-project__link"
               :href="props.project.link"
               target="_blank"
+              rel="external"
               :title="t('Project.tryProject', [props.project.name[locale]])"
               @click="analyticsStore.actions.onProjectCTAClick({
                 type: 'project_try',
@@ -72,6 +73,7 @@
               class="app-project__github"
               :href="props.project.github"
               target="_blank"
+              rel="external"
               :title="t('Project.showOnGitHub', [props.project.name[locale]])"
               @click="analyticsStore.actions.onProjectCTAClick({
                 type: 'project_github',

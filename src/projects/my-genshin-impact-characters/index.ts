@@ -19,7 +19,7 @@ export const project = {
       'Productivity-oriented interface distributed as a standalone application.',
     ].join('\n'),
   },
-  link: '/my-genshin-impact-characters/',
+  link: 'https://matthieulepers.github.io/my-genshin-impact-characters/',
   github: 'https://github.com/MatthieuLepers/my-genshin-impact-characters',
   medias: [
     '/img/projects/my-genshin-impact-characters.png',

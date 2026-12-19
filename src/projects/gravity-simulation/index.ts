@@ -25,7 +25,7 @@ export const project = {
       'You can try the 2D version in the slider.',
     ].join('\n'),
   },
-  link: '/gravity-simulation',
+  link: 'https://matthieulepers.github.io/gravity-simulation/',
   scene: markRaw(Scene),
   github: 'https://github.com/MatthieuLepers/gravity-simulation',
   medias: [

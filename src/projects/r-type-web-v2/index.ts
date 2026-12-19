@@ -23,7 +23,7 @@ export const project = {
       'Modular and scalable architecture with a strong focus on performance and code structure.',
     ].join('\n'),
   },
-  link: '/r-type-web-v2/',
+  link: 'https://matthieulepers.github.io/r-type-web-v2/',
   github: 'https://github.com/MatthieuLepers/MatthieuLepers.github.io/tree/main/public/r-type-web-v2',
   scene: markRaw(Scene),
   medias: [

@@ -19,7 +19,7 @@ export const project = {
       'Cross-platform user-oriented interface distributed as a standalone application.',
     ].join('\n'),
   },
-  link: '/mcd-save-editor/',
+  link: 'https://matthieulepers.github.io/mcd-save-editor/',
   github: 'https://github.com/MatthieuLepers/mcd-save-editor',
   medias: [
     '/img/projects/mcd-save-editor.png',
