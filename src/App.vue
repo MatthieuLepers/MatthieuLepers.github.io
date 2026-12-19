@@ -4,13 +4,13 @@
 
 <script setup lang="ts">
 import { onBeforeMount, onMounted, onUnmounted } from 'vue';
-import { onBeforeRouteUpdate } from 'vue-router';
 
 import { analyticsStore } from '@/core/analytics/store';
 import { taskStore } from '@/core/stores/taskStore';
 
-onBeforeMount(() => {
+onBeforeMount(async () => {
   analyticsStore.actions.setup();
+  analyticsStore.actions.onLand();
 });
 
 onMounted(() => {
@@ -19,15 +19,6 @@ onMounted(() => {
 
 onUnmounted(() => {
   taskStore.stop();
-});
-
-onBeforeRouteUpdate((to, from) => {
-  if (to.name !== from.name) {
-    analyticsStore.actions.onNavigationEvent({
-      from: from.name?.toString(),
-      to: to.name!.toString(),
-    });
-  }
 });
 </script>
 
