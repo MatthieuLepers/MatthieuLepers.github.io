@@ -113,7 +113,6 @@ onBeforeMount(async () => {
   await appStore.actions.load();
   await achievementsStore.actions.load();
 
-  analyticsStore.actions.onLand();
   analyticsStore.actions.onEnterSection({
     type: 'hero',
   });
