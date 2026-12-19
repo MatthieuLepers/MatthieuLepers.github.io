@@ -1,4 +1,4 @@
-import{g as e}from"./index-Dt6kNH3q.js";import{a as t}from"./Svg-Bvtu6MKA.js";var n={id:`mcd-save-editor`,name:{"fr-FR":`MCD Save Editor`,"en-GB":`MCD Save Editor`},description:{"fr-FR":`Application desktop développée avec Electron permettant l’édition et la manipulation de fichiers de sauvegarde complexes.
+import{g as e}from"./index-CWhcmIzj.js";import{a as t}from"./Svg-CAp3Pe1D.js";var n={id:`mcd-save-editor`,name:{"fr-FR":`MCD Save Editor`,"en-GB":`MCD Save Editor`},description:{"fr-FR":`Application desktop développée avec Electron permettant l’édition et la manipulation de fichiers de sauvegarde complexes.
 Reverse engineering des structures de données, parsing et transformation de formats binaires/JSON.
 Interface multiplateforme orientée utilisateur, avec distribution en application standalone.`,"en-GB":`Desktop application built with Electron for editing and manipulating complex save files.
 Reverse engineering of data structures, parsing and transformation of binary/JSON formats.

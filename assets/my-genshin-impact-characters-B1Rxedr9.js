@@ -1,4 +1,4 @@
-import{g as e}from"./index-Dt6kNH3q.js";import{n as t}from"./Svg-Bvtu6MKA.js";var n={id:`my-genshin-impact-characters`,name:{"fr-FR":`My Genshin Impact Characters`,"en-GB":`My Genshin Impact Characters`},description:{"fr-FR":`Application desktop multiplateforme dédiée à la gestion et l’optimisation de données complexes.
+import{g as e}from"./index-CWhcmIzj.js";import{n as t}from"./Svg-CAp3Pe1D.js";var n={id:`my-genshin-impact-characters`,name:{"fr-FR":`My Genshin Impact Characters`,"en-GB":`My Genshin Impact Characters`},description:{"fr-FR":`Application desktop multiplateforme dédiée à la gestion et l’optimisation de données complexes.
 Modélisation des entités, calcul dynamique d’objectifs et suivi de progression personnalisée.
 Conception d’une interface orientée productivité, distribuée en application standalone.`,"en-GB":`Cross-platform desktop application designed for managing and optimizing complex datasets.
 Entity modeling, dynamic goal calculation and personalized progression tracking.
